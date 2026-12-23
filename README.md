@@ -12,6 +12,12 @@ Este fork destaca minha participação na construção e no refinamento das tela
 
 [Execução local](#compilação-e-execução-local) · [Arquitetura](#arquitetura-da-aplicação) · [Evidências de contribuição](#evidências-por-commit)
 
+## Prévia da interface
+
+![Tela de login do Julius Finance em Java Swing](docs/portfolio/login.jpg)
+
+*Captura real da janela Swing executada em Java 21 com display virtual Linux, no [GitHub Actions](https://github.com/Elton-dev01/Projeto-LPOO/actions/runs/51412792623). O botão de recuperação de senha foi ajustado para evitar corte do texto. Nenhum dado de usuário foi informado e os fluxos de autenticação não foram testados nessa captura.*
+
 ## Minha participação
 
 Minha atuação documentada concentra-se na interface gráfica. Analisei os quatro commits registrados com autoria de Elton Santos, incluindo o conteúdo das alterações e as branches em que aparecem.

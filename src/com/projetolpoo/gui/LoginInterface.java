@@ -199,7 +199,8 @@ public class LoginInterface extends JFrame {
         });
         
         JButton recuperarSenhaBtn = new JButton("Esqueceu a senha?");
-        recuperarSenhaBtn.setBounds(123, 478, 140, 20);
+        recuperarSenhaBtn.setBounds(83, 475, 220, 26);
+        recuperarSenhaBtn.setMargin(new Insets(2, 2, 2, 2));
         recuperarSenhaBtn.setBorderPainted(false);
         recuperarSenhaBtn.setContentAreaFilled(false);
         recuperarSenhaBtn.setForeground(new Color(0, 100, 200));
