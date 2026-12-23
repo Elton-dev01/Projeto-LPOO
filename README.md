@@ -8,6 +8,10 @@ Este fork destaca minha participação na construção e no refinamento das tela
 
 [Meu perfil](https://github.com/Elton-dev01) · [Projeto original](https://github.com/isjustjefferson/Projeto-LPOO) · [Código da interface](src/com/projetolpoo/gui/) · [Configuração Maven](pom.xml)
 
+[![Java build](https://github.com/Elton-dev01/Projeto-LPOO/actions/workflows/java-build.yml/badge.svg?branch=main)](https://github.com/Elton-dev01/Projeto-LPOO/actions/workflows/java-build.yml)
+
+[Execução local](#compilação-e-execução-local) · [Arquitetura](#arquitetura-da-aplicação) · [Evidências de contribuição](#evidências-por-commit)
+
 ## Minha participação
 
 Minha atuação documentada concentra-se na interface gráfica. Analisei os quatro commits registrados com autoria de Elton Santos, incluindo o conteúdo das alterações e as branches em que aparecem.
@@ -46,9 +50,44 @@ Há **quatro commits distintos entre as branches examinadas**, dos quais dois s�
 
 A experiência deste projeto envolveu composição de componentes, programação orientada a eventos, tratamento de foco, navegação entre janelas e organização dos recursos visuais. O controle de visibilidade da senha atua na apresentação do campo. A segurança da conta também depende das camadas de negócio e persistência.
 
+## Arquitetura da aplicação
+
+~~~mermaid
+flowchart LR
+  GUI["Swing/AWT · telas e diálogos"] --> B["Controladores · regras e operações"]
+  B --> E["Entidades Java"]
+  B --> R["Repositórios JDBC"]
+  R --> D[("SQLite")]
+  B --> S["Serviço de e-mail"]
+  S --> P["Servidor SMTP configurado"]
+~~~
+
+As classes de [interface](src/com/projetolpoo/gui), [negócio](src/com/projetolpoo/business), [entidades](src/com/projetolpoo/entities) e [persistência](src/com/projetolpoo/database) ficam separadas em pacotes. É uma aplicação desktop, não uma API HTTP.
+
+## Compilação e execução local
+
+Pré-requisitos: JDK 21, Maven e um ambiente gráfico para abrir o Swing. Na raiz do repositório:
+
+~~~bash
+mvn clean verify
+mvn exec:java
+~~~
+
+O segundo comando abre a classe LoginInterface. O empacotamento inclui os recursos de imagem e não inclui o arquivo SQLite. A aplicação ainda utiliza um arquivo de banco relativo ao diretório de trabalho; utilize somente uma cópia de teste com dados fictícios e schema compatível. Não há uma inicialização completa de schema automatizada nesta revisão.
+
+Para o fluxo de envio de e-mails, configure as variáveis de ambiente JULIUS_SMTP_HOST, JULIUS_SMTP_PORT (padrão 587), JULIUS_SMTP_USER e JULIUS_SMTP_PASSWORD. Não são necessárias para compilar. Não use credenciais reais em arquivos versionados.
+
+### Evidência de build
+
+Em 23/12/2026, o [GitHub Actions](https://github.com/Elton-dev01/Projeto-LPOO/actions/runs/51410485542) compilou e empacotou o projeto em Java 21 e verificou que as classes e imagens esperadas estão no JAR, sem incluir os arquivos SQLite. Essa validação não é um teste funcional da interface, do banco ou de e-mail.
+
+### Limites do projeto acadêmico
+
+A configuração de SMTP foi externalizada nesta revisão. Antes de uso real, a aplicação precisa de uma revisão específica da autenticação, do armazenamento de senhas e da base de dados de demonstração. Use apenas dados fictícios. O histórico acadêmico e os arquivos de banco foram preservados; o pipeline não utiliza nem publica esses arquivos.
+
 ## Escopo da análise
 
-O projeto original registra a entrega como concluída. Esta personalização foi baseada na leitura do código e do histórico, sem executar a aplicação, testar o envio de e-mails ou validar o ambiente Java.
+O projeto original registra a entrega como concluída. A análise original foi baseada no código e no histórico. A revisão de portfólio subsequente validou a compilação Java 21 em CI, mas não executou a interface nem testou o envio de e-mails.
 
 A main original examinada foi 6856eb03af5c3eb096a5a33c2d96238e13d21aa3. O fork preserva também a branch test para manter as contribuições consultáveis. Para executar ou evoluir o sistema, confira as dependências do pom.xml e a configuração dos serviços utilizados pela equipe.
 
