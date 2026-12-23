@@ -15,13 +15,20 @@ import jakarta.mail.internet.MimeMessage;
 
 public class EmailService {
 
-    private final String remetenteEmail = "juliusfinance710@gmail.com";
-    private final String remetenteSenha = "pprh wfvz dcpw yziz";
-
-    private final String smtpHost = "smtp.gmail.com";
-    private final String smtpPort = "587";
+    private static String requiredEnv(String key) {
+        String value = System.getenv(key);
+        if (value == null || value.isBlank()) {
+            throw new EmailException("Configuração de e-mail ausente: " + key);
+        }
+        return value;
+    }
 
     public String enviarEmail(String destinatario, String assunto, String mensagem) {
+
+        final String remetenteEmail = requiredEnv("JULIUS_SMTP_USER");
+        final String remetenteSenha = requiredEnv("JULIUS_SMTP_PASSWORD");
+        final String smtpHost = requiredEnv("JULIUS_SMTP_HOST");
+        final String smtpPort = System.getenv().getOrDefault("JULIUS_SMTP_PORT", "587");
 
         Properties props = new Properties();
         props.put("mail.smtp.host", smtpHost);
@@ -49,11 +56,9 @@ public class EmailService {
             return "Email enviado";
 
         } catch (MessagingException me) {
-            me.printStackTrace();
-            throw new EmailException("Erro ao enviar mensagem: " + me.getMessage(), me);
+            throw new EmailException("Não foi possível enviar o e-mail.", me);
         } catch (Exception e) {
-            e.printStackTrace();
-            throw new EmailException("Erro inesperado ao enviar mensagem: " + e.getMessage(), e);
+            throw new EmailException("Não foi possível enviar o e-mail.", e);
         }
     }
 }
