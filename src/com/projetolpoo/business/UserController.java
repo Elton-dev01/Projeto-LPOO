@@ -62,26 +62,28 @@ public class UserController {
         repository.insert(user);
     }
     
-    public void confirmaUsuario(String email, String senha){
-        
-        if (email.isBlank()){
+    public void confirmaUsuario(String email, String senha) {
+        userInstance = null;
+        if (email == null || email.isBlank() || senha == null || senha.isBlank())
             throw new BusinessException("Os campos não podem estar vazios.");
-        }
-        
-        if (senha.isBlank()){
-            throw new BusinessException("Os campos não podem estar vazios.");
-        }
-        
-        instanciaUserController(email);
-        UserRepository repository = new UserRepository();
-        boolean exists = repository.login(userInstance);
-        
-        if (!exists){
-            throw new BusinessException ("Usuário não encontrado.");
-        }
+        User authenticated = new UserRepository().authenticate(email, senha);
+        if (authenticated == null) throw new BusinessException("Usuário ou senha inválidos.");
+        userInstance = authenticated;
     }
-    
+
     public void trocaSenhaController(String email, String novaSenha, String confirmaNovaSenha){
+        if (userInstance == null || !userInstance.getEmail().equals(email))
+            throw new BusinessException("A alteração exige a conta autenticada.");
+        alterarSenha(email, novaSenha, confirmaNovaSenha);
+    }
+
+    public void recuperaSenhaController(String email, String novaSenha, String confirmaNovaSenha) {
+        if (!EmailController.getInstance().consumeRecovery(email))
+            throw new BusinessException("Confirme um código de recuperação válido.");
+        alterarSenha(email, novaSenha, confirmaNovaSenha);
+    }
+
+    private void alterarSenha(String email, String novaSenha, String confirmaNovaSenha){
         
         if (novaSenha.isBlank()){
             throw new BusinessException("Os campos não podem estar vazios.");
@@ -149,16 +151,6 @@ public class UserController {
             return imagem;
         }catch (Exception e){
             throw new BusinessException("Não foi possível selecionar a imagem.");
-        }
-    }
-
-    public void instanciaUserController(String email) {
-        try{
-            UserRepository userRepository = new UserRepository();
-            userRepository.instanciaUserRepository(email);
-        }catch (Exception e){
-            e.printStackTrace();
-            throw new BusinessException("Não foi possível conectar a sua conta.");
         }
     }
 

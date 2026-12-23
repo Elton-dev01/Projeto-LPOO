@@ -91,7 +91,7 @@ public class EsqueceuSenhaEmail extends JFrame {
                         JOptionPane.PLAIN_MESSAGE
                     );
                     
-                    if (EmailController.getInstance().confirmaCodigo(codigoInserido)){
+                    if (EmailController.getInstance().confirmaCodigo(codigoInserido, email, true)){
                         mostrarDialogoNovaSenha(email);
                     }
                 } catch (EmailException | BusinessException | SystemException ee){
@@ -146,7 +146,7 @@ public class EsqueceuSenhaEmail extends JFrame {
             
             try{
                 UserController userController = UserController.getInstanceUserController();
-                userController.trocaSenhaController(email, novaSenha, confirmaSenha);
+                userController.recuperaSenhaController(email, novaSenha, confirmaSenha);
                 
                 JOptionPane.showMessageDialog(this,
                     "Senha alterada com sucesso!",

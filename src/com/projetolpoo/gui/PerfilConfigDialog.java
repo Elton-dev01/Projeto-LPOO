@@ -28,7 +28,7 @@ public class PerfilConfigDialog extends JDialog {
     private static final long serialVersionUID = 1L;
     private final JPanel contentPanel = new JPanel();
     private JTextField emailField;
-    private JTextField novaSenhaField;
+    private JPasswordField novaSenhaField;
     private JPasswordField confirmaNovaSenhaField;
     private RoundPanel fotoPanel;
     private UserController userController;
@@ -70,6 +70,8 @@ public class PerfilConfigDialog extends JDialog {
         contentPanel.add(emailLabel);
 
         emailField = new JTextField();
+        emailField.setEditable(false);
+        if (userController.getUserInstance() != null) emailField.setText(userController.getUserInstance().getEmail());
         emailField.setBounds(147, 220, 273, 25);
         contentPanel.add(emailField);
         emailField.setColumns(10);
@@ -79,7 +81,7 @@ public class PerfilConfigDialog extends JDialog {
         novaSenhaLabel.setBounds(60, 254, 80, 25);
         contentPanel.add(novaSenhaLabel);
 
-        novaSenhaField = new JTextField();
+        novaSenhaField = new JPasswordField();
         novaSenhaField.setColumns(10);
         novaSenhaField.setBounds(147, 255, 273, 25);
         contentPanel.add(novaSenhaField);
@@ -139,7 +141,7 @@ public class PerfilConfigDialog extends JDialog {
         }
         
         try{
-            userController.trocaSenhaController(emailField.getText(), novaSenhaField.getText(), confirmaNovaSenhaField.getText());
+            userController.trocaSenhaController(emailField.getText(), new String(novaSenhaField.getPassword()), new String(confirmaNovaSenhaField.getPassword()));
         }catch(BusinessException | SystemException e){
             JOptionPane.showMessageDialog(this,
                 e.getMessage(),

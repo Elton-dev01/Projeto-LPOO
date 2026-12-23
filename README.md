@@ -79,7 +79,7 @@ mvn clean verify
 mvn exec:java
 ~~~
 
-O segundo comando abre a classe LoginInterface. O empacotamento inclui os recursos de imagem e não inclui o arquivo SQLite. A aplicação ainda utiliza um arquivo de banco relativo ao diretório de trabalho; utilize somente uma cópia de teste com dados fictícios e schema compatível. Não há uma inicialização completa de schema automatizada nesta revisão.
+O segundo comando abre a classe LoginInterface. Na primeira conexão, o programa cria automaticamente um SQLite vazio em data/julius.db com as tabelas necessárias. Para usar outro arquivo local, configure JULIUS_DB_PATH. Os bancos e arquivos auxiliares locais não são incluídos no código atual nem no empacotamento. Use apenas dados fictícios.
 
 Para o fluxo de envio de e-mails, configure as variáveis de ambiente JULIUS_SMTP_HOST, JULIUS_SMTP_PORT (padrão 587), JULIUS_SMTP_USER e JULIUS_SMTP_PASSWORD. Não são necessárias para compilar. Não use credenciais reais em arquivos versionados.
 
@@ -89,7 +89,9 @@ Em 23/12/2026, o [GitHub Actions](https://github.com/Elton-dev01/Projeto-LPOO/ac
 
 ### Limites do projeto acadêmico
 
-A configuração de SMTP foi externalizada nesta revisão. Antes de uso real, a aplicação precisa de uma revisão específica da autenticação, do armazenamento de senhas e da base de dados de demonstração. Use apenas dados fictícios. O histórico acadêmico e os arquivos de banco foram preservados; o pipeline não utiliza nem publica esses arquivos.
+A configuração SMTP é externa. A revisão de portfólio assistida por IA acrescenta uma base SQLite limpa por padrão, validação da senha informada, hashes PBKDF2-HMAC-SHA256 com salt aleatório, recuperação de senha com validade e uso limitado e remoção de metas restrita à conta. O algoritmo utiliza 600 mil iterações, seguindo o [guia OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), sem afirmar conformidade de todo o sistema.
+
+O banco antigo não é migrado automaticamente: a aplicação usa um arquivo novo e rejeita credenciais legadas sem hash. O histórico acadêmico não foi reescrito; as versões antigas podem conter dados de demonstração. Não reutilize esse banco nem credenciais antigas em um serviço real. Os testes de integração usam banco temporário e contas sintéticas. Execute `mvn test` para verificar autenticação, isolamento e criação do schema. O envio SMTP real não foi testado e a aplicação continua sendo um exercício desktop, não um serviço financeiro de produção.
 
 ## Escopo da análise
 
