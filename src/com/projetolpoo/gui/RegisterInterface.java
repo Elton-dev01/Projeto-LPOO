@@ -248,7 +248,7 @@ public class RegisterInterface extends JFrame {
         verifyButton.addActionListener(e -> {
             try{
                 String codigoInserido=verificationCodeField.getText().trim();
-                if(EmailController.getInstance().confirmaCodigo(codigoInserido)){
+                if(EmailController.getInstance().confirmaCodigo(codigoInserido, tempEmail, false)){
                     UserController userController = UserController.getInstanceUserController();
                     userController.registraUsuario(tempNome, tempEmail, tempSenha, tempConfirmacaoSenha);
                     JOptionPane.showMessageDialog(verificationDialog, 

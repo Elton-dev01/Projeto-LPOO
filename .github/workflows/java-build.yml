@@ -1,7 +1,7 @@
 name: Java build
 on:
   push:
-    branches: [main]
+    branches: [main, fix/secure-local-auth]
   pull_request:
     branches: [main]
 permissions:
