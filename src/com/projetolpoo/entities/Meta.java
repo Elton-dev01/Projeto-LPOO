@@ -7,7 +7,7 @@ public class Meta implements Serializable {
 
     private static final long serialVersionUID = 1L;
     
-    private static String emailUser;
+    private String emailUser;
     private String nome; // Vai guardar o nome da meta
     private int valorAlvo; // Vai guardar o valor da meta
 
@@ -38,7 +38,7 @@ public class Meta implements Serializable {
     
     public void setUserEmail(){
         UserController userController=UserController.getInstanceUserController();
-        emailUser = userController.getUserInstance().getEmail(); 
+        emailUser = userController.getUserInstance() == null ? null : userController.getUserInstance().getEmail(); 
     }
     
     public String getUserEmail(){

@@ -37,7 +37,8 @@ public class MetaController extends AccountController{
         }
 
         AccountRepository accountRepository = new AccountRepository();
-        accountRepository.deletarMeta(meta);
+        if (userController.getUserInstance() == null) throw new BusinessException("Entre na sua conta.");
+        accountRepository.deletarMeta(meta, userController.getUserInstance().getEmail());
         AccountController.getAccountInstance().getMetas().remove(meta);
     }
 

@@ -73,6 +73,18 @@ class AuthenticationTest {
         }
         assertNull(new UserRepository().authenticate("legacy@example.invalid", "Example-Only-31"));
     }
+    @Test void deletingGoalDoesNotAffectAnotherAccount() {
+        UserRepository users = new UserRepository();
+        users.insert(new User("Demo One", "one@example.invalid", "Example-Only-31"));
+        users.insert(new User("Demo Two", "two@example.invalid", "Example-Only-32"));
+        com.projetolpoo.database.AccountRepository accounts = new com.projetolpoo.database.AccountRepository();
+        com.projetolpoo.entities.Meta goal = new com.projetolpoo.entities.Meta("Demo goal", 100);
+        accounts.inserirMeta(goal, "one@example.invalid");
+        accounts.inserirMeta(goal, "two@example.invalid");
+        accounts.deletarMeta(goal, "one@example.invalid");
+        assertEquals(0, accounts.contaMeta("one@example.invalid"));
+        assertEquals(1, accounts.contaMeta("two@example.invalid"));
+    }
     @Test void freshDatabaseHasAllThreeTablesAndForeignKeys() throws Exception {
         try (Connection conn = new DataBaseConnection().connect();
              Statement stmt = conn.createStatement();
